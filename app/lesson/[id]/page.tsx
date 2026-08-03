@@ -4,8 +4,13 @@ import Link from "next/link";
 import { ArrowLeft, CheckCircle2 } from "lucide-react";
 import { lessons, quiz } from "../../../data/course";
 
-export default function LessonPage({ params }: { params: {id:string} }) {
-  const lesson = lessons.find(l=>l.id===params.id) ?? lessons[0];
+export default async function LessonPage({
+  params,
+}: {
+  params: Promise<{ id: string }>;
+}) {
+  const { id } = await params;
+  const lesson = lessons.find((l) => l.id === id) ?? lessons[0];
   const [selected,setSelected]=useState<number|null>(null);
   const [done,setDone]=useState(false);
   return <div className="page"><div className="container">
